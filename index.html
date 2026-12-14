@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seguimiento de la meta 2026 y ejecución mensual de actividades por líder y departamento." />
+  <title>Seguimiento de Actividades 2026</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Cargando datos de actividades…</span>
+  </div>
+
+  <header>
+    <img src="logoPork.png" alt="PorkColombia" class="logo" />
+    <h1>
+      Colombia Libre de Peste Porcina Clásica
+      <span>Seguimiento de ejecución de actividades · Meta 2026</span>
+    </h1>
+    <div class="last-update" id="last-update-label"></div>
+  </header>
+
+  <div class="app-body">
+    <aside aria-label="Filtros del informe">
+      <div class="sidebar-heading">
+        <h2>Filtros</h2>
+        <button type="button" id="clear-filters" class="text-button">Limpiar</button>
+      </div>
+      <section class="filter-section">
+        <label for="leader-filter">Líder</label>
+        <select id="leader-filter"><option value="">Todos los líderes</option></select>
+      </section>
+      <section class="filter-section">
+        <label for="department-filter">Departamento</label>
+        <select id="department-filter"><option value="">Todos los departamentos</option></select>
+      </section>
+      <section class="filter-section">
+        <label for="activity-filter">Actividad</label>
+        <select id="activity-filter"><option value="">Todas las actividades</option></select>
+      </section>
+      <p class="filter-note">Los gráficos y la tabla se actualizan con los filtros seleccionados.</p>
+      <details class="update-help">
+        <summary>¿Cómo actualizar los datos?</summary>
+        <ol>
+          <li>Actualiza los meses en <code>actividadesLideres.xlsx</code>, hoja <code>base</code>.</li>
+          <li>Desde la carpeta del informe, ejecuta <code>npm run actualizar</code>.</li>
+          <li>Recarga la página. Si el último mes tuvo ejecución cero, indica el corte: <code>npm run actualizar -- --corte diciembre</code>.</li>
+        </ol>
+      </details>
+    </aside>
+
+    <main>
+      <div class="report-heading">
+        <div>
+          <p class="eyebrow">INFORME DE GESTIÓN</p>
+          <h2>Avance de actividades</h2>
+        </div>
+        <div class="selection-summary" id="selection-summary"></div>
+      </div>
+
+      <section class="kpi-row" aria-label="Indicadores de avance">
+        <article class="kpi-card">
+          <div class="kpi-label">Meta 2026</div>
+          <div class="kpi-value" id="kpi-meta">—</div>
+          <div class="kpi-foot">Suma de metas en los registros filtrados</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Ejecución reportada</div>
+          <div class="kpi-value" id="kpi-execution">—</div>
+          <div class="kpi-foot">Enero hasta el mes de corte</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Avance promedio</div>
+          <div class="kpi-value" id="kpi-progress">—</div>
+          <div class="kpi-foot">Promedio por registro con meta definida</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Brecha vs. esperado</div>
+          <div class="kpi-value" id="kpi-gap">—</div>
+          <div class="kpi-foot" id="kpi-expected-foot">Ritmo lineal de la meta</div>
+        </article>
+      </section>
+
+      <p class="unit-note">
+        Las cantidades suman actividades con unidades distintas. El avance promedio compara cada registro con su propia meta.
+      </p>
+
+      <section class="charts-grid" aria-label="Gráficos de ejecución">
+        <article class="chart-card">
+          <h3>Ejecución mensual y meta esperada</h3>
+          <p class="chart-note">La meta esperada del mes corresponde a un doceavo de la meta anual.</p>
+          <div class="chart-wrap"><canvas id="monthly-chart" aria-label="Ejecución por mes"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3>Avance promedio por departamento</h3>
+          <p class="chart-note">Departamentos con mayor número de registros; incluye referencia esperada.</p>
+          <div class="chart-wrap"><canvas id="department-chart" aria-label="Avance por departamento"></canvas></div>
+        </article>
+        <article class="chart-card full-width">
+          <h3>Progreso acumulado frente a la meta</h3>
+          <p class="chart-note">Porcentaje promedio de avance de los registros con meta definida, mes a mes.</p>
+          <div class="chart-wrap trend-wrap"><canvas id="progress-chart" aria-label="Progreso acumulado por mes"></canvas></div>
+        </article>
+      </section>
+
+      <section class="table-card">
+        <div class="table-heading">
+          <div>
+            <h3>Detalle de actividades</h3>
+            <p id="table-count" class="chart-note"></p>
+          </div>
+          <div class="table-actions">
+            <input id="table-search" type="search" placeholder="Buscar en el detalle…" aria-label="Buscar en el detalle" />
+            <button type="button" id="export-csv" class="primary-button">Descargar CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Fuente: archivo actividadesLideres · Seguimiento de actividades regionales
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

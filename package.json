@@ -1,0 +1,13 @@
+{
+  "name": "seguimiento-actividades-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Informe web para el seguimiento de metas y ejecución mensual de actividades",
+  "scripts": {
+    "actualizar": "node actualizar_datos.js",
+    "servir": "node servir.js"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
